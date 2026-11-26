@@ -1,0 +1,363 @@
+:root {
+  --paper: #f4efe6;
+  --paper-deep: #ebe4d6;
+  --ink: #221c16;
+  --muted: #5e564c;
+  --line: #d9d0c1;
+  --link: #6f2f24;
+  --link-hover: #4c1c15;
+  --measure: 40rem;
+  --pad: clamp(1rem, 4vw, 2rem);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color-scheme: light;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0.4rem 0.7rem;
+  z-index: 3;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: color-mix(in srgb, var(--paper) 92%, white);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+
+.top-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.25rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+}
+
+.brand a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem;
+}
+
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+nav a:hover,
+.brand a:hover {
+  color: var(--link);
+}
+
+.wrap {
+  width: min(var(--measure), calc(100% - var(--pad) * 2));
+  margin-inline: auto;
+}
+
+.hero {
+  padding-top: clamp(2.5rem, 7vw, 5rem);
+  padding-bottom: 0.5rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  margin: 0 0 0.85rem;
+  font-weight: 500;
+  font-size: clamp(2.1rem, 6vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.dek {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.25rem;
+  margin: 1.35rem 0 0;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+}
+
+.tapes {
+  margin: 1.75rem 0 0.4rem;
+  max-width: 28rem;
+}
+
+.tapes img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tapes figcaption {
+  margin-top: 0.6rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+a {
+  color: var(--link);
+  overflow-wrap: anywhere;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+.prose,
+.tape,
+.notes {
+  padding-top: 0.25rem;
+}
+
+#overview,
+.tape,
+h2 {
+  scroll-margin-top: calc(var(--nav-height, 3.25rem) + 0.75rem);
+}
+
+h2 {
+  margin: 2.4rem 0 0.8rem;
+  padding-top: 0.4rem;
+  font-weight: 500;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.tape h2 {
+  margin-top: 0;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+}
+
+h3 {
+  margin: 1.6rem 0 0.7rem;
+  font-weight: 500;
+  font-size: 1.15rem;
+}
+
+.transcript {
+  position: relative;
+  margin-top: 1.15rem;
+}
+
+.transcript summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.45rem 8.5rem 0.55rem 0;
+  list-style: none;
+  cursor: pointer;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.transcript summary::-webkit-details-marker {
+  display: none;
+}
+
+.transcript summary::marker {
+  content: "";
+}
+
+.transcript-name {
+  display: inline-flex;
+  align-items: center;
+}
+
+.transcript-name::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  margin-right: 0.6rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-0.08rem) rotate(-45deg);
+}
+
+.transcript details[open] .transcript-name::before {
+  transform: translateY(0.05rem) rotate(45deg);
+}
+
+.follow {
+  position: absolute;
+  top: 0.5rem;
+  right: 0;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.follow input {
+  accent-color: var(--link);
+}
+
+.transcript-body {
+  padding-top: 0.35rem;
+}
+
+.transcript-body p {
+  padding: 0.2rem 0.45rem 0.2rem 0.7rem;
+  border-radius: 2px;
+  cursor: pointer;
+  scroll-margin-top: calc(var(--nav-height, 3.25rem) + var(--player-height, 6.5rem) + 0.85rem);
+  scroll-margin-bottom: 2.5rem;
+}
+
+.transcript-body p:hover {
+  background: color-mix(in srgb, var(--paper-deep) 65%, white);
+}
+
+.transcript-body p.is-current {
+  background: #efe6d2;
+  box-shadow: inset 3px 0 0 var(--link);
+}
+
+p {
+  margin: 0 0 0.95rem;
+}
+
+.player {
+  position: sticky;
+  top: var(--nav-height, 3.25rem);
+  z-index: 1;
+  margin: 0 0 0.85rem;
+  padding: 0.7rem 0 0.75rem;
+  background: var(--paper);
+  box-shadow: 0 1px 0 var(--line);
+}
+
+audio {
+  display: block;
+  width: 100%;
+}
+
+.player figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-top: 0.45rem;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.player figcaption a {
+  color: var(--link);
+}
+
+.gap {
+  margin: 1.1rem 0;
+  padding: 0.15rem 0 0.15rem 0.9rem;
+  border-left: 3px solid #c4b49a;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.notes {
+  margin-top: 2.5rem;
+  padding-top: 1.4rem;
+  padding-bottom: 3.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 1.02rem;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+}
+
+@media print {
+  .top,
+  .downloads,
+  .player,
+  .skip,
+  .follow {
+    display: none;
+  }
+
+  .transcript summary {
+    display: none;
+  }
+
+  .transcript details > .transcript-body,
+  .transcript-body p {
+    display: block !important;
+  }
+
+  body {
+    background: white;
+    font-size: 12pt;
+  }
+
+  .wrap {
+    width: auto;
+  }
+}
