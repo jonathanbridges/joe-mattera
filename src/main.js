@@ -2,15 +2,17 @@ import "./style.css";
 
 const tapes = document.querySelectorAll("audio");
 const nav = document.querySelector(".top");
-const samplePlayer = document.querySelector(".player");
+const playheads = document.querySelectorAll(".playhead");
 
 function measureStick() {
   if (nav) {
     const navHeight = Math.ceil(nav.getBoundingClientRect().height);
     document.documentElement.style.setProperty("--nav-height", `${navHeight}px`);
   }
-  if (samplePlayer) {
-    const playerHeight = Math.ceil(samplePlayer.getBoundingClientRect().height);
+  const openPlayhead = document.querySelector(".tape:has(details[open]) .playhead");
+  const playhead = openPlayhead || playheads[0];
+  if (playhead) {
+    const playerHeight = Math.ceil(playhead.getBoundingClientRect().height);
     document.documentElement.style.setProperty("--player-height", `${playerHeight}px`);
   }
 }
@@ -21,8 +23,8 @@ if (window.ResizeObserver) {
   if (nav) {
     observer.observe(nav);
   }
-  if (samplePlayer) {
-    observer.observe(samplePlayer);
+  for (const playhead of playheads) {
+    observer.observe(playhead);
   }
 } else {
   window.addEventListener("resize", measureStick);
@@ -42,10 +44,20 @@ function paragraphAt(paras, time) {
 for (const tape of tapes) {
   const section = tape.closest("section");
   const details = section.querySelector("details");
+  const transcriptBtn = section.querySelector(".transcript-toggle");
   const toggle = section.querySelector(".follow-toggle");
-  const follow = section.querySelector(".follow");
   const paras = [...section.querySelectorAll(".transcript-body p")];
   let current = null;
+
+  function setExpanded() {
+    transcriptBtn.setAttribute("aria-expanded", details.open ? "true" : "false");
+  }
+
+  transcriptBtn.addEventListener("click", () => {
+    details.open = !details.open;
+  });
+  details.addEventListener("toggle", setExpanded);
+  setExpanded();
 
   function clearCurrent() {
     if (!current) {
@@ -98,10 +110,6 @@ for (const tape of tapes) {
       return;
     }
     sync(null);
-  });
-
-  follow.addEventListener("click", (event) => {
-    event.stopPropagation();
   });
 
   for (const para of paras) {
