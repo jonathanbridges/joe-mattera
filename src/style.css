@@ -22,7 +22,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  font-family: "Iowan Old Style", Palatino, "Palatino Linotype", Constantia, "Sitka Text", Cambria, Georgia, serif;
   font-size: 1.125rem;
   line-height: 1.6;
   color-scheme: light;
